@@ -62,3 +62,10 @@ flowchart LR
 
 * **[7. Authentication & Security (JWT)](./07_Authentication_and_Security/)**  
   Password hashing with bcrypt, OAuth2 password flow, generating and verifying JSON Web Tokens (JWT), and protecting endpoints with authentication dependencies.
+
+---
+
+## 🛠️ Hands-On Practice Tasks
+
+* **[Task 01: Build a Layered User Management API](./Tasks/task_01_user_management_api/README.md)**  
+  Build the multi-layer FastAPI application covered in the lecture (`models`, `dto`, `services`, `controllers`, and `main.py`) with Enums, Pydantic schemas, path/query validation, error handling, and Swagger UI testing.
