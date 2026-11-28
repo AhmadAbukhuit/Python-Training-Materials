@@ -318,3 +318,142 @@ Returns `True` if all characters fall within the standard ASCII range (code poin
 | **`.istitle()`** | Title-cased words | Irregular capitalization | Validating capitalized book/page titles |
 | **`.isidentifier()`** | Valid Python identifier syntax | Leading digits, hyphens, spaces | Dynamic attribute creation, code generators |
 | **`.isascii()`** | ASCII characters (0–127) | Emojis, accented letters (`é`, `ñ`, `ü`) | Ensuring legacy system compatibility |
+
+---
+
+## Hands-On Practice Tasks
+
+To practice variables, memory references, dynamic typing, type casting, string slicing, text manipulation, alignment, and string validation, complete the three tasks inside the `Tasks/` directory.
+
+### Task 1: Telemetry Type Caster & Memory Inspector
+
+* **Location:** [`Tasks/task_01_type_caster/`](./Tasks/task_01_type_caster/)
+* **Objective:** Practice variable assignment, inspecting memory addresses with `id()`, checking data types with `type()`, and performing explicit type conversions (`float()`, `int()`, `str()`).
+* **Topics Covered:** Variables & Memory References (`id()`), Dynamic vs. Strong Typing (`type()`), Primitive Types (`str`, `float`, `int`, `bool`), Explicit Type Casting.
+* **Starter File:** [`type_caster.py`](./Tasks/task_01_type_caster/type_caster.py)
+* **Automated Test:** [`test_type_caster.py`](./Tasks/task_01_type_caster/test_type_caster.py)
+* **Solution Reference:** [`type_caster_solution.py`](./Tasks/task_01_type_caster/type_caster_solution.py)
+
+**What You Need to Do (Step-by-Step Points):**
+
+1. **Point 1 — Review the Raw Sensor Variables:**
+   Open [`type_caster.py`](./Tasks/task_01_type_caster/type_caster.py) and review the pre-defined variables (`raw_panel_id`, `raw_voltage`, `raw_packet_count`, and `is_online`). Notice that numeric values coming from sensors or files often arrive as strings (`str`).
+2. **Point 2 — Create a Reference Alias & Compare Memory IDs:**
+   Assign `panel_alias = raw_panel_id` so both variable labels point to the exact same string object in memory. Then use the `id()` function to check whether their memory addresses are identical (`id(raw_panel_id) == id(panel_alias)`) and store the Boolean result in `same_memory_address`.
+3. **Point 3 — Cast Numeric Strings to Numbers:**
+   Use `float()` to convert `raw_voltage` (`"240.75"`) into a decimal number stored in `voltage_float`. Then use `int()` to convert `raw_packet_count` (`"1024"`) into a whole integer stored in `packet_count_int`.
+4. **Point 4 — Cast the Integer Back to a String:**
+   Convert `packet_count_int` back into text using `str()` and store it in `packet_count_str`.
+5. **Point 5 — Print Values and Dynamic Types:**
+   Use `print()` with f-strings and the `type()` function to display each variable's value alongside its runtime data type so the output matches:
+
+```text
+Panel: SOLAR_09 | Alias: SOLAR_09 | Same Memory ID: True
+Voltage: 240.75 | Type: <class 'float'>
+Packets: 1024 | Type: <class 'int'>
+Packets String: 1024 | Type: <class 'str'>
+Online: True | Type: <class 'bool'>
+```
+
+**Running the Test:**
+
+```bash
+cd Tasks/task_01_type_caster
+python3 test_type_caster.py
+```
+
+---
+
+### Task 2: Sensor Log Slicer & Dashboard Formatter
+
+* **Location:** [`Tasks/task_02_string_dashboard/`](./Tasks/task_02_string_dashboard/)
+* **Objective:** Clean a messy telemetry string, extract fields via indexing and slicing `[start:stop:step]`, transform text with string methods, and build an aligned terminal dashboard.
+* **Topics Covered:** String Immutability, Repetition (`*`), Indexing & Slicing (`[start:stop:step]`), `.strip()`, `.upper()`, `.title()`, `.replace()`, `.split()`, `.join()`, and Text Alignment (`.center()`, `.ljust()`, `.rjust()`).
+* **Starter File:** [`string_dashboard.py`](./Tasks/task_02_string_dashboard/string_dashboard.py)
+* **Automated Test:** [`test_string_dashboard.py`](./Tasks/task_02_string_dashboard/test_string_dashboard.py)
+* **Solution Reference:** [`string_dashboard_solution.py`](./Tasks/task_02_string_dashboard/string_dashboard_solution.py)
+
+**What You Need to Do (Step-by-Step Points):**
+
+1. **Point 1 — Inspect the Raw Telemetry Packet:**
+   Examine `raw_packet = "   inv_2026_zone_b::solar_inverter_01::online   "` in [`string_dashboard.py`](./Tasks/task_02_string_dashboard/string_dashboard.py). Notice the extra spaces at both ends and the `::` delimiters separating fields.
+2. **Point 2 — Trim Leading and Trailing Whitespace:**
+   Call `.strip()` on `raw_packet` and save the result in `clean_packet` (recall that strings are immutable, so `.strip()` returns a brand-new string).
+3. **Point 3 — Extract Substrings via Indexing & Slicing:**
+   * Slice indices `4` through `8` (`clean_packet[4:8]`) to extract `"2026"` into `install_year`.
+   * Access index `14` (`clean_packet[14]`) and chain `.upper()` to get `"B"` in `zone_code`.
+   * Reverse `install_year` using negative stepping (`install_year[::-1]`) to produce `"6202"` in `reversed_year`.
+4. **Point 4 — Replace Characters & Split Fields:**
+   * Replace all underscores (`"_"`) in `clean_packet` with spaces (`" "`) using `.replace("_", " ")` and save it in `spaced_packet`.
+   * Split `spaced_packet` on `"::"` using `.split("::")` to get a list of three strings in `packet_parts`.
+5. **Point 5 — Format Individual Fields & Join:**
+   * Take `packet_parts[1]` (`"solar inverter 01"`) and apply `.title()` to create `component_name` (`"Solar Inverter 01"`).
+   * Take `packet_parts[2]` (`"online"`) and apply `.upper()` to create `status_label` (`"ONLINE"`).
+   * Join `packet_parts` back together with `" | "` using `" | ".join(packet_parts)` into `summary_line`.
+6. **Point 6 — Print the 36-Character Aligned Dashboard:**
+   Print the seven dashboard lines using `.center(36, "=")`, `.ljust(20)`, `.rjust(16)`, and string repetition (`"-" * 36`, `"=" * 36`) so the output matches:
+
+```text
+========TELEMETRY DASHBOARD=========
+Component                     Status
+------------------------------------
+Solar Inverter 01             ONLINE
+Zone: B | Year: 2026 | Rev: 6202
+Summary: inv 2026 zone b | solar inverter 01 | online
+====================================
+```
+
+**Running the Test:**
+
+```bash
+cd Tasks/task_02_string_dashboard
+python3 test_string_dashboard.py
+```
+
+---
+
+### Task 3: The String Validation Inspector
+
+* **Location:** [`Tasks/task_03_validation_inspector/`](./Tasks/task_03_validation_inspector/)
+* **Objective:** Inspect candidate strings before processing or casting them using Python's built-in `is*()` validation methods.
+* **Topics Covered:** `.isalpha()`, `.isupper()`, `.isalnum()`, `.isdecimal()`, `.isspace()`, `.isidentifier()`, `.islower()`, `.istitle()`, and `.isascii()`.
+* **Starter File:** [`validation_inspector.py`](./Tasks/task_03_validation_inspector/validation_inspector.py)
+* **Automated Test:** [`test_validation_inspector.py`](./Tasks/task_03_validation_inspector/test_validation_inspector.py)
+* **Solution Reference:** [`validation_inspector_solution.py`](./Tasks/task_03_validation_inspector/validation_inspector_solution.py)
+
+**What You Need to Do (Step-by-Step Points):**
+
+1. **Point 1 — Review Candidate Inputs:**
+   Open [`validation_inspector.py`](./Tasks/task_03_validation_inspector/validation_inspector.py) and look at the eight test strings covering country codes, serials, ports, negative numbers, whitespace, identifiers, titles, and accented Unicode text.
+2. **Point 2 — Validate Letters, Uppercase, and Alphanumerics:**
+   * Call `country_code.isalpha()` -> store in `is_country_alpha`.
+   * Call `country_code.isupper()` -> store in `is_country_upper`.
+   * Call `serial_number.isalnum()` -> store in `is_serial_alnum`.
+3. **Point 3 — Check Base-10 Digits (and Observe the Negative Sign Gotcha):**
+   * Call `port_number.isdecimal()` -> store in `is_port_decimal` (`True`).
+   * Call `negative_temp.isdecimal()` -> store in `is_neg_decimal` (`False`, because `"-"` is punctuation rather than a digit).
+4. **Point 4 — Validate Whitespace, Identifiers, Casing, Titles, and ASCII:**
+   * Call `blank_line.isspace()` -> store in `is_blank_space`.
+   * Call `variable_candidate.isidentifier()` -> store in `is_valid_id`.
+   * Call `variable_candidate.islower()` -> store in `is_id_lower`.
+   * Call `page_header.istitle()` -> store in `is_header_title`.
+   * Call `non_ascii_word.isascii()` -> store in `is_word_ascii` (`False` because `'é'` is non-ASCII).
+5. **Point 5 — Print the Validation Report:**
+   Print all seven formatted lines using f-strings so the report matches:
+
+```text
+Country 'JORDAN' -> Alpha: True | Upper: True
+Serial 'INV2026B' -> Alphanumeric: True
+Port '8080' -> Decimal: True | Negative '-15' -> Decimal: False
+Blank Line -> Space Only: True
+Identifier 'sensor_temp_1' -> Valid ID: True | Lower: True
+Header 'Solar Plant Overview' -> Title Case: True
+Word 'café' -> ASCII: False
+```
+
+**Running the Test:**
+
+```bash
+cd Tasks/task_03_validation_inspector
+python3 test_validation_inspector.py
+```
