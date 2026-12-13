@@ -138,3 +138,93 @@ print("File %s downloaded. Size: %f MB" % (file_name, size_mb))
 1. Always cast your `input()` if you expect a number. Use `int()` for whole numbers and `float()` for decimals.
 2. Use F-Strings (`f"..."`) for all your output formatting. They are cleaner, faster, and easier to read than concatenation (`+`) or older formatting methods.
 3. Use the `sep` and `end` arguments in `print()` when building complex console outputs (like loading bars or custom data tables).
+
+---
+
+## Hands-On Practice Tasks
+
+To practice `input()`, numeric type casting, `print()` options (`sep`, `end`), and Python's string formatting techniques, complete the two tasks inside the `Tasks/` directory.
+
+### Task 1: Interactive Store Receipt Generator
+
+* **Location:** [`Tasks/task_01_interactive_receipt/`](./Tasks/task_01_interactive_receipt/)
+* **Objective:** Gather interactive input from the user, apply the Golden Rule of `input()` by casting numeric strings to `float` and `int`, and print a clean receipt using f-strings rounded to 2 decimal places (`:.2f`).
+* **Topics Covered:** `input()`, Inline Type Casting (`float()`, `int()`), Modern F-Strings (`f"..."`), Decimal Precision Formatting (`:.2f`).
+* **Starter File:** [`interactive_receipt.py`](./Tasks/task_01_interactive_receipt/interactive_receipt.py)
+* **Automated Test:** [`test_interactive_receipt.py`](./Tasks/task_01_interactive_receipt/test_interactive_receipt.py)
+* **Solution Reference:** [`interactive_receipt_solution.py`](./Tasks/task_01_interactive_receipt/interactive_receipt_solution.py)
+
+**What You Need to Do (Step-by-Step Points):**
+
+1. **Point 1 — Read and Cast User Input:**
+   Open [`interactive_receipt.py`](./Tasks/task_01_interactive_receipt/interactive_receipt.py) and collect four inputs from the user:
+   * `customer_name = input("Enter customer name: ")` (keep as `str`)
+   * `item_name = input("Enter item name: ")` (keep as `str`)
+   * `unit_price = float(input("Enter unit price: "))` (cast to `float`)
+   * `quantity = int(input("Enter quantity: "))` (cast to `int`)
+2. **Point 2 — Compute Subtotal, Tax, and Total:**
+   Using `TAX_RATE = 0.08`, compute:
+   * `subtotal = unit_price * quantity`
+   * `tax_amount = subtotal * TAX_RATE`
+   * `final_total = subtotal + tax_amount`
+3. **Point 3 — Print the Formatted Receipt Using F-Strings:**
+   Print the customer name in uppercase (`customer_name.upper()`) and format all dollar values to 2 decimal places using `:.2f`. For inputs `Alice`, `Wireless Mouse`, `25.5`, and `3`, the output should match:
+
+```text
+=== RECEIPT FOR ALICE ===
+Item: Wireless Mouse (x3)
+Unit Price: $25.50
+Subtotal: $76.50
+Tax (8%): $6.12
+Total Due: $82.62
+```
+
+**Running the Test:**
+
+```bash
+cd Tasks/task_01_interactive_receipt
+python3 test_interactive_receipt.py
+```
+
+---
+
+### Task 2: Console Formatter & Legacy String Styles
+
+* **Location:** [`Tasks/task_02_console_formatter/`](./Tasks/task_02_console_formatter/)
+* **Objective:** Control console output layout with `print()`'s `sep` and `end` parameters, and compare all three Python string formatting styles (f-strings, indexed `.format()`, and legacy `%` formatting).
+* **Topics Covered:** `print(..., sep=...)`, `print(..., end=...)`, F-Strings, `.format()` with Indexed Placeholders (`{0}`, `{1}`), `%` Formatting (`%s`, `%.2f`).
+* **Starter File:** [`console_formatter.py`](./Tasks/task_02_console_formatter/console_formatter.py)
+* **Automated Test:** [`test_console_formatter.py`](./Tasks/task_02_console_formatter/test_console_formatter.py)
+* **Solution Reference:** [`console_formatter_solution.py`](./Tasks/task_02_console_formatter/console_formatter_solution.py)
+
+**What You Need to Do (Step-by-Step Points):**
+
+1. **Point 1 — Review System Report Variables:**
+   Open [`console_formatter.py`](./Tasks/task_02_console_formatter/console_formatter.py) and inspect the pre-defined date, server, and file variables (`day`, `month`, `year`, `server_name`, `server_status`, `file_name`, `file_size_mb`).
+2. **Point 2 — Format a Date with `sep`:**
+   Use a single `print(day, month, year, sep="-")` call to print `13-12-2026`.
+3. **Point 3 — Print a Same-Line Status Message with `end`:**
+   Call `print("Connecting to server", end="... ")` followed by `print("Done!")` so both appear on one line (`Connecting to server... Done!`).
+4. **Point 4 — Format with an F-String (Modern Standard):**
+   Print `[F-String] Server AWS-US-East is Online.` using `f"..."`.
+5. **Point 5 — Format with Indexed `.format()` (Legacy 3.x):**
+   Use `{0}` twice for `server_name` and `{1}` for `server_status` inside `"...".format(server_name, server_status)` to print `[.format] Target: AWS-US-East. Verifying AWS-US-East -> Online.`.
+6. **Point 6 — Format with `%` Formatting (Legacy 2.x):**
+   Use `%s` and `%.2f` with `% (file_name, file_size_mb)` to print `[Percent] File backup.csv downloaded (14.50 MB).`.
+
+**Expected Output:**
+
+```text
+13-12-2026
+Connecting to server... Done!
+[F-String] Server AWS-US-East is Online.
+[.format] Target: AWS-US-East. Verifying AWS-US-East -> Online.
+[Percent] File backup.csv downloaded (14.50 MB).
+```
+
+**Running the Test:**
+
+```bash
+cd Tasks/task_02_console_formatter
+python3 test_console_formatter.py
+```
