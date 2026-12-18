@@ -14,7 +14,8 @@ def run_test():
         [sys.executable, "user_profile.py"],
         input=simulated_input,
         text=True,
-        capture_output=True
+        capture_output=True,
+        check=False,
     )
 
     # 3. Capture the printed output

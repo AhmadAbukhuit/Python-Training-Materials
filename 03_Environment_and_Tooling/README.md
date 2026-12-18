@@ -14,6 +14,8 @@ You will learn how to isolate your projects using Virtual Environments, install 
     Creating reproducible builds by "freezing" environments and generating/installing from requirements.txt files.
 * **[4. Professional Project Structure:](./04_Professional_Project_Structure/)**  
     Organizing your workspace, separating source code from environment files, and configuring .gitignore to keep your version control clean.
+* **[5. Code Quality with Ruff (Linting & Formatting):](./05_Code_Quality_with_Ruff/)**  
+    Automating PEP 8 compliance, bug detection, import sorting, and consistent code formatting using Ruff (`ruff check`, `ruff format`, and `ruff.toml`).
 
 ---
 

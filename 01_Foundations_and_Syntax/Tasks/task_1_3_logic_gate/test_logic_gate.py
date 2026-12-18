@@ -40,7 +40,7 @@ def run_test():
         except FileNotFoundError:
             print("❌ Error: Could not find 'logic_gate.py'.")
             return
-        except subprocess.CalledProcessError as e:
+        except subprocess.CalledProcessError:
             print(f"❌ Script crashed on test {test_name}.")
             all_passed = False
 
