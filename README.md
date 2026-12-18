@@ -15,9 +15,9 @@ Navigate to the respective directories below to access the detailed `README.md` 
 * **[02. Functional Programming](./02_Functional_Programming/)**
   Function definitions, variable scoping, lambda expressions, and exception handling.
 * **[03. Environment & Tooling](./03_Environment_and_Tooling/)**
-  Professional workspace setup using virtual environments (`venv`) and package management (`pip`).
+  Professional workspace setup using virtual environments (`venv`), package management (`pip`), and code quality automation (`ruff`).
 * **[04. Data Structures & I/O](./04_Data_Structures_and_IO/)**
-  Working with complex collections (lists, dictionaries, sets) and file input/output management.
+  Working with complex collections (lists, tuples, sets, dictionaries) and file/database input/output management.
 * **[05. Object-Oriented Programming](./05_Object_Oriented_Programming/)**
   Classes, inheritance, encapsulation, and modular design patterns.
 * **[06. Building APIs with FastAPI](./06_Building_APIs_with_FastAPI/)**

@@ -21,7 +21,7 @@ def run_test():
         else:
             print("✅ Found exact requests version (2.31.0).")
             
-        print("✅ Found colorama.")
+        print(f"✅ Found colorama ({colorama.__version__}).")
         print("\n🏆 All tests passed! You successfully recreated the environment.")
         
     except ImportError as e:

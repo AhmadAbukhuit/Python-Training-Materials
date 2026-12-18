@@ -11,7 +11,7 @@ While Python does not force a strict directory structure on you like some other 
 ```text
 my_awesome_project/
 │
-├── venv/                   # The isolated Python environment (NEVER touch the files inside)
+├── .venv/                   # The isolated Python environment (NEVER touch the files inside)
 ├── src/                    # Your actual Python source code goes here (sometimes named 'app/')
 │   ├── main.py             
 │   └── utils.py            
@@ -30,14 +30,14 @@ my_awesome_project/
 Notice how everything has a dedicated place:
 
 * **The Code:** Lives exclusively in the `src/` (source) folder.
-* **The Environment:** Lives exclusively in `venv/`. You never write your own code inside `venv/`.
+* **The Environment:** Lives exclusively in `.venv/`. You never write your own code inside `.venv/`.
 * **The Tests:** Live in a `tests/` folder, completely separate from the production code. This prevents test code from accidentally being shipped to end-users.
 
 ## The Golden Rule: The `.gitignore` File
 
 If you are using Git (which is standard for version control), there are certain files and folders you **must never commit** to your repository.
 
-* `venv/`: Virtual environments contain thousands of files and are tied to your specific operating system (a Windows `venv` will break a Mac). Because you have a `requirements.txt` file, anyone can recreate the environment, so there is no need to upload the `venv` folder itself.
+* `.venv/`: Virtual environments contain thousands of files and are tied to your specific operating system (a Windows `.venv` will break a Mac). Because you have a `requirements.txt` file, anyone can recreate the environment, so there is no need to upload the `.venv` folder itself.
 * `__pycache__/`: When Python runs, it creates compiled bytecode files (ending in `.pyc`) to make your program load faster next time. These are generated automatically and should not be shared.
 * `.env` **/ Secrets**: Files containing API keys, database passwords, or secret tokens should never be pushed to a repository.
 
@@ -47,8 +47,7 @@ Here is a standard `.gitignore` template for a Python project:
 
 ```text
 # Environments
-venv/
-env/
+.venv/
 
 # Python Cache
 __pycache__/

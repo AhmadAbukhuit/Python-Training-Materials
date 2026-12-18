@@ -41,7 +41,7 @@ def run_test():
         except FileNotFoundError:
             print("❌ Error: Could not find 'unbreakable_calc.py'.")
             return
-        except subprocess.CalledProcessError as e:
+        except subprocess.CalledProcessError:
             print(f"❌ Script crashed on {test_name}. The try/except block failed to catch the error.")
             all_passed = False
 
